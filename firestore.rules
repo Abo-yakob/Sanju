@@ -7,7 +7,8 @@ service cloud.firestore {
     match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
     match /reviews/{id} {
       allow read: if resource.data.approved == true || isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(['name','stars','text','approved','createdAt'])
+      allow create: if id.matches('^[A-Za-z0-9]{20}$')
+        && request.resource.data.keys().hasOnly(['name','stars','text','approved','createdAt'])
         && request.resource.data.approved == false
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
         && request.resource.data.text is string && request.resource.data.text.size() <= 300
