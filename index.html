@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجموعة  سنجو | Sanju - مخزن  ومستلزمات الكهرباء وطاقة الشمسية والأدوات المنزلية</title>
+    
+    <!-- أيقونات وإعدادات التثبيت على الشاشة الرئيسية (Add to Home Screen) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="logo.jpg">
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="logo.jpg">
+    <link rel="icon" type="image/jpeg" sizes="16x16" href="logo.jpg">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="الشبيب Sanju">
+    <meta name="application-name" content="الشبيب Sanju">
+    <meta name="theme-color" content="#0B4B8B">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Firebase SDKs (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { blue: '#0B4B8B', darkBlue: '#062B52', yellow: '#FFB800', accent: '#FF7A00' }
+                    },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f8fafc; }
+        .logo-glow {
+            filter: drop-shadow(0 0 8px rgba(255, 184, 0, 0.7)) drop-shadow(0 0 16px rgba(11, 75, 139, 0.4));
+            transition: all 0.3s ease;
+        }
+        .branch-glow {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.35), inset 0 0 6px rgba(16, 185, 129, 0.2);
+            transition: all 0.3s ease;
+        }
+        .branch-glow:hover {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.7), inset 0 0 10px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+        .pulse-whatsapp { animation: pulse-green 2s infinite; }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-100 selection:text-amber-900">
+
+    <!-- SVG Embedded Logo Template -->
+    <svg style="display:none;">
+        <defs>
+            <g id="Sanju-logo-svg">
+                <svg viewBox="0 0 400 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M190 40 L200 10 L210 40 Z" fill="#FFB800"/>
+                    <path d="M150 55 L130 30 L160 45 Z" fill="#FFB800"/>
+                    <path d="M230 45 L260 30 L240 55 Z" fill="#FFB800"/>
+                    <path d="M125 90 L95 80 L120 100 Z" fill="#FFB800"/>
+                    <path d="M255 100 L280 80 L250 90 Z" fill="#FFB800"/>
+                    <circle cx="185" cy="100" r="38" fill="#FF7A00"/>
+                    <circle cx="185" cy="100" r="28" fill="#FFB800"/>
+                    <path d="M210 100 L245 40 L280 40 L245 100 Z" fill="#0B4B8B"/>
+                    <path d="M175 120 L210 120 L195 185 L160 185 Z" fill="#0B4B8B"/>
+                    <path d="M220 120 L255 120 L240 185 L205 185 Z" fill="#0B4B8B"/>
+                    <text x="200" y="235" font-family="'Tajawal', sans-serif" font-weight="900" font-size="46" fill="#062B52" text-anchor="middle" font-style="italic">Sanju</text>
+                    <text x="200" y="265" font-family="'Tajawal', sans-serif" font-weight="700" font-size="16" fill="#FFB800" text-anchor="middle">Smart Choices for a Better Future</text>
+                </svg>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Header / Navbar الرئيسية -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- زر الشخطات الثلاث القائمة الجانبية -->
+                <button onclick="toggleMobileMenu()" class="text-slate-700 hover:text-brand-blue text-2xl p-2 focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="p-1 rounded-2xl bg-white shadow-sm border border-amber-300/40 w-16 h-12 flex items-center justify-center">
+                    <svg class="w-full h-full logo-glow"><use href="#Sanju-logo-svg"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-tight text-brand-darkBlue leading-none">الشبيب <span class="text-amber-500">Sanju</span></h1>
+                    <p class="text-[10px] font-bold text-slate-500 tracking-wider uppercase mt-1">Smart Choices for a Better Future</p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 font-semibold text-slate-600 text-sm">
+                <button onclick="showSection('about')" class="hover:text-brand-blue transition">من نحن والسيرة الذاتية</button>
+                <button onclick="showSection('products')" class="hover:text-brand-blue transition">جميع المنتجات</button>
+                <button onclick="showSection('contact')" class="hover:text-brand-blue transition">وسائل التواصل</button>
+            </div>
+
+            <a href="https://wa.me/963986574652" target="_blank" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl transition shadow-md text-xs sm:text-sm">
+                <i class="fab fa-whatsapp text-base"></i>
+                <span>تواصل معنا مباشرة</span>
+            </a>
+        </div>
+
+        <!-- شريط الإعلان (تحت الهيدر الرئيسي) -->
+        <div class="bg-amber-500 text-slate-950 font-black text-center py-2.5 text-xs sm:text-sm px-4 shadow-inner flex items-center justify-center gap-2">
+            <i class="fas fa-bullhorn text-base"></i>
+            <span>مستعدون لتنفيذ كافة المشاريع الصناعية والتجارية والمنزلية</span>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية المنسدلة (الشخطات الثلاث) -->
+    <div id="sideMenu" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden transition-opacity">
+        <div class="bg-slate-900 w-80 h-full p-6 shadow-2xl flex flex-col justify-between border-l border-slate-800">
+            <div>
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-800">
+                    <h3 class="text-amber-400 font-bold text-base">قائمة التنقل</h3>
+                    <button onclick="toggleMobileMenu()" class="text-slate-400 hover:text-white text-lg"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="space-y-4 text-sm font-bold text-slate-200">
+                    <button onclick="toggleMobileMenu(); showSection('about')" class="w-full text-right p-3 rounded-xl bg-slate-800/60 hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fas fa-info-circle text-amber-400"></i> من نحن والسيرة الذاتية
+                    </button>
+                    <button onclick="toggleMobileMenu(); showSection('products')" class="w-full text-right p-3 rounded-xl bg-slate-800/60 hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fas fa-boxes text-amber-400"></i> جميع المنتجات
+                    </button>
+                    <button onclick="toggleMobileMenu(); showSection('contact')" class="w-full text-right p-3 rounded-xl bg-slate-800/60 hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fas fa-headset text-amber-400"></i> وسائل التواصل
+                    </button>
+                </div>
+            </div>
+            <div class="text-xs text-slate-500 text-center border-t border-slate-800 pt-4">
+                مجموعة  سنجو للطاقة الشمسية © 2026
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم "من نحن والسيرة الذاتية" -->
+    <section id="aboutSection" class="max-w-4xl mx-auto px-4 py-16 hidden">
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 space-y-6">
+            <h2 class="text-2xl font-black text-brand-darkBlue border-b pb-4">من نحن والسيرة الذاتية للعمل</h2>
+            <div id="aboutContentDisplay" class="space-y-4 text-slate-600 text-sm leading-relaxed">
+                <p>جاري تحميل البيانات...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم "وسائل التواصل والموقع الرئيسي" -->
+    <section id="contactSection" class="max-w-4xl mx-auto px-4 py-16 hidden">
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 space-y-6">
+            <h2 class="text-2xl font-black text-brand-darkBlue border-b pb-4">وسائل التواصل والموقع الرئيسي</h2>
+            
+            <!-- معلومات الموقع الرئيسي والبريد الإلكتروني -->
+            <div class="grid sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border text-xs">
+                <div class="flex items-center gap-3 text-slate-700">
+                    <div class="w-10 h-10 bg-brand-blue/10 text-brand-blue rounded-xl flex items-center justify-center text-lg flex-shrink-0">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-slate-900 mb-0.5">الموقع الرئيسي:</span>
+                        <span>سوريا - دمشق - داريا - شارع الكورنيس</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 text-slate-700">
+                    <div class="w-10 h-10 bg-amber-500/10 text-amber-600 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-slate-900 mb-0.5">البريد الإلكتروني:</span>
+                        <a href="mailto:alrasheedtic@gmail.com" class="hover:text-brand-blue transition dir-ltr inline-block text-right">alrasheedtic@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="font-bold text-slate-900 text-sm pt-2">فروعنا عبر واتساب:</h3>
+            <div class="grid sm:grid-cols-3 gap-4">
+                <a href="https://wa.me/963969018173" target="_blank" class="p-4 bg-slate-50 rounded-2xl border flex items-center gap-3 hover:bg-emerald-50 transition">
+                    <i class="fab fa-whatsapp text-emerald-600 text-2xl"></i>
+                    <div>
+                        <div class="font-bold text-xs">فرع سرمدا</div>
+                        <div class="text-[10px] text-slate-500 dir-ltr">+963 969 018 173</div>
+                    </div>
+                </a>
+                <a href="https://wa.me/963952333147" target="_blank" class="p-4 bg-slate-50 rounded-2xl border flex items-center gap-3 hover:bg-emerald-50 transition">
+                    <i class="fab fa-whatsapp text-emerald-600 text-2xl"></i>
+                    <div>
+                        <div class="font-bold text-xs">فرع داريا</div>
+                        <div class="text-[10px] text-slate-500 dir-ltr">+963 952 333 147</div>
+                    </div>
+                </a>
+                <a href="https://wa.me/963986574652" target="_blank" class="p-4 bg-slate-50 rounded-2xl border flex items-center gap-3 hover:bg-emerald-50 transition">
+                    <i class="fab fa-whatsapp text-emerald-600 text-2xl"></i>
+                    <div>
+                        <div class="font-bold text-xs">فرع الزبداني</div>
+                        <div class="text-[10px] text-slate-500 dir-ltr">+963 986 574 652</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- وسائل التواصل الاجتماعي (فيسبوك وانستغرام) -->
+            <div class="pt-4 border-t flex flex-wrap gap-4 items-center">
+                <a href="https://www.facebook.com/share/1DcTKhPZTJ/" target="_blank" class="inline-flex items-center gap-2 bg-blue-50 hover:bg-blue-100 text-blue-600 px-4 py-2.5 rounded-xl font-bold text-xs transition border border-blue-200">
+                    <i class="fab fa-facebook text-base"></i> صفحتنا الرسمية على فيسبوك
+                </a>
+                <a href="https://www.instagram.com/Sanju_comp99?cplk=bXpkcDI3azk4OWJ3" target="_blank" class="inline-flex items-center gap-2 bg-pink-50 hover:bg-pink-100 text-pink-600 px-4 py-2.5 rounded-xl font-bold text-xs transition border border-pink-200">
+                    <i class="fab fa-instagram text-base"></i> حسابنا على انستغرام
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section id="heroSection" class="relative bg-gradient-to-br from-brand-darkBlue via-brand-blue to-slate-900 text-white py-16 md:py-24 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-center md:text-right">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold">
+                        <i class="fas fa-sun text-amber-400"></i> مجموعة  سنجو للطاقة الشمسية
+                    </span>
+                    <h1 class="text-3xl md:text-5xl font-black leading-tight text-white">
+                        مجموعة  سنجو <span class="text-amber-400">للطاقة الشمسية</span>
+                    </h1>
+                    <p class="text-slate-300 text-base md:text-lg max-w-xl leading-relaxed">
+                        نوفر لكم كافة مستلزمات الطاقة الشمسية بافضل الماركات العالمية أسعار مميزة كفالات حقيقية على كافة المنتجات.
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-2">
+                        <a href="#products" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-7 py-3.5 rounded-xl transition shadow-lg text-sm flex items-center gap-2">
+                            <span>تصفح المنتجات والعروض</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden md:flex justify-center">
+                    <div class="p-6 bg-white rounded-3xl border border-white/20 shadow-2xl w-80 h-64 flex items-center justify-center">
+                        <svg class="w-full h-full logo-glow"><use href="#Sanju-logo-svg"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Products Section -->
+    <main id="productsSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row gap-4 items-center justify-between mb-8">
+            <div class="w-full md:w-96 relative">
+                <input type="text" id="searchInput" oninput="renderProducts()" placeholder="ابحث عن أنفرتر، لوح شمسي، بطارية..." class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 pr-10 text-sm focus:outline-none focus:border-brand-blue shadow-sm">
+                <i class="fas fa-search absolute left-3 top-3.5 text-slate-400"></i>
+            </div>
+            <!-- Category Filters -->
+            <div id="categoryFilters" class="flex flex-wrap gap-2 w-full md:w-auto">
+                <button onclick="setCategory('all', this)" class="cat-btn bg-brand-blue text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm">الكل</button>
+                <button onclick="setCategory('inverter', this)" class="cat-btn bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm">أنفرترات</button>
+                <button onclick="setCategory('panel', this)" class="cat-btn bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm">ألواح شمسية</button>
+                <button onclick="setCategory('battery', this)" class="cat-btn bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm">بطاريات</button>
+            </div>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="col-span-full text-center py-12 text-slate-400 font-bold text-sm">جاري تحميل المنتجات الحية...</div>
+        </div>
+
+        <div id="loadMoreContainer" class="text-center mt-12 hidden">
+            <button onclick="loadMoreProducts()" class="bg-white border-2 border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white font-bold px-8 py-3 rounded-xl transition shadow-sm text-sm inline-flex items-center gap-2">
+                <span>عرض المزيد من المنتجات</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal نافذة عرض التفاصيل الكاملة للمنتج (مع الصور المتعددة) -->
+    <div id="detailsModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeDetailsModal()" class="absolute top-4 left-4 text-slate-400 hover:text-slate-600 bg-slate-100 w-8 h-8 rounded-full flex items-center justify-center z-10">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalDetailsContent" class="space-y-4">
+                <!-- تعبئة ديناميكية -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal نافذة اختيار الفرع للاستفسار -->
+    <div id="branchModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 relative">
+            <button onclick="closeBranchModal()" class="absolute top-4 left-4 text-slate-400 hover:text-slate-600 bg-slate-100 w-8 h-8 rounded-full flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-lg">اختر الفرع المناسب للاستفسار</h3>
+                <p id="modalProductName" class="text-xs text-brand-blue font-bold mt-1.5 line-clamp-1 bg-blue-50 py-1.5 px-3 rounded-lg"></p>
+            </div>
+
+            <div class="space-y-3">
+                <button onclick="sendProductToBranch('963969018173')" class="w-full p-3.5 bg-slate-900 hover:bg-slate-800 text-white border border-emerald-500/50 rounded-2xl flex items-center justify-between transition branch-glow">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-emerald-500 text-white rounded-xl flex items-center justify-center font-bold text-base">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="text-right">
+                            <h4 class="font-bold text-amber-400 text-sm">فرع سرمدا</h4>
+                            <p class="text-[11px] text-slate-300 dir-ltr">+963 969 018 173</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-emerald-600 text-white px-3 py-1.5 rounded-xl font-bold">مراسلة</span>
+                </button>
+
+                <button onclick="sendProductToBranch('963952333147')" class="w-full p-3.5 bg-slate-900 hover:bg-slate-800 text-white border border-emerald-500/50 rounded-2xl flex items-center justify-between transition branch-glow">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-emerald-500 text-white rounded-xl flex items-center justify-center font-bold text-base">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="text-right">
+                            <h4 class="font-bold text-amber-400 text-sm">فرع داريا</h4>
+                            <p class="text-[11px] text-slate-300 dir-ltr">+963 952 333 147</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-emerald-600 text-white px-3 py-1.5 rounded-xl font-bold">مراسلة</span>
+                </button>
+
+                <button onclick="sendProductToBranch('963986574652')" class="w-full p-3.5 bg-slate-900 hover:bg-slate-800 text-white border border-emerald-500/50 rounded-2xl flex items-center justify-between transition branch-glow">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-emerald-500 text-white rounded-xl flex items-center justify-center font-bold text-base">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="text-right">
+                            <h4 class="font-bold text-amber-400 text-sm">فرع الزبداني</h4>
+                            <p class="text-[11px] text-slate-300 dir-ltr">+963 986 574 652</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-emerald-600 text-white px-3 py-1.5 rounded-xl font-bold">مراسلة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Widget -->
+    <div class="fixed bottom-6 left-6 z-40 flex flex-col items-start gap-3">
+        <a href="https://wa.me/963986574652" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl text-2xl pulse-whatsapp transition">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-8 rounded-lg bg-white p-0.5 flex items-center justify-center logo-glow">
+                        <svg class="w-full h-full"><use href="#Sanju-logo-svg"/></svg>
+                    </div>
+                    <h3 class="text-white font-bold text-base">مجموعة  سنجو للطاقة الشمسية</h3>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-400">نوفر لكم كافة مستلزمات الطاقة الشمسية بافضل الماركات العالمية أسعار مميزة كفالات حقيقية على كافة المنتجات.</p>
+                <p class="text-xs text-slate-300 pt-1"><i class="fas fa-map-marker-alt text-amber-400 ml-1"></i> الإدارة: سوريا - دمشق - داريا - شارع الكورنيس</p>
+                <p class="text-xs text-slate-300"><i class="fas fa-envelope text-amber-400 ml-1"></i> البريد: <span class="dir-ltr inline-block">alrasheedtic@gmail.com</span></p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-sm mb-3">تواصل معنا عبر الفروع</h4>
+                <ul class="space-y-2 text-xs">
+                    <li class="flex items-center gap-2"><i class="fab fa-whatsapp text-emerald-400"></i> <a href="https://wa.me/963969018173" target="_blank" class="hover:text-white">فرع سرمدا: +963 969 018 173</a></li>
+                    <li class="flex items-center gap-2"><i class="fab fa-whatsapp text-emerald-400"></i> <a href="https://wa.me/963952333147" target="_blank" class="hover:text-white">فرع داريا: +963 952 333 147</a></li>
+                    <li class="flex items-center gap-2"><i class="fab fa-whatsapp text-emerald-400"></i> <a href="https://wa.me/963986574652" target="_blank" class="hover:text-white">فرع الزبداني: +963 986 574 652</a></li>
+                </ul>
+            </div>
+            <!-- شبكات التواصل الاجتماعي في تذييل الموقع -->
+            <div>
+                <h4 class="text-white font-bold text-sm mb-3">تابعنا على منصات التواصل</h4>
+                <div class="flex items-center gap-3 mb-4">
+                    <a href="https://www.facebook.com/share/1DcTKhPZTJ/" target="_blank" class="w-10 h-10 bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white rounded-xl flex items-center justify-center transition text-lg shadow-sm" title="فيسبوك">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://www.instagram.com/Sanju_comp99?cplk=bXpkcDI3azk4OWJ3" target="_blank" class="w-10 h-10 bg-slate-800 hover:bg-pink-600 text-slate-300 hover:text-white rounded-xl flex items-center justify-center transition text-lg shadow-sm" title="انستغرام">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+                <div class="text-xs text-slate-500">
+                    <p>© 2026 جميع الحقوق محفوظة لـ مجموعة  سنجو للطاقة الشمسية (Sanju).</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBslRluFphGEHmrLkSrzIgFfR57Xwmc2LE",
+            authDomain: "wallet-dcd19.firebaseapp.com",
+            projectId: "wallet-dcd19",
+            storageBucket: "wallet-dcd19.firebasestorage.app",
+            messagingSenderId: "823442052558",
+            appId: "1:823442052558:web:1fcc4e3fa08efee31c879f",
+            measurementId: "G-28XBDH6MKQ"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let allProducts = [];
+        let currentCategory = 'all';
+        let itemsToShow = 4;
+        let selectedProductForInquiry = null;
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('sideMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showSection(sec) {
+            const hero = document.getElementById('heroSection');
+            const products = document.getElementById('productsSection');
+            const about = document.getElementById('aboutSection');
+            const contact = document.getElementById('contactSection');
+
+            hero.classList.add('hidden');
+            products.classList.add('hidden');
+            about.classList.add('hidden');
+            contact.classList.add('hidden');
+
+            if (sec === 'products') {
+                hero.classList.remove('hidden');
+                products.classList.remove('hidden');
+            } else if (sec === 'about') {
+                about.classList.remove('hidden');
+                loadAboutData();
+            } else if (sec === 'contact') {
+                contact.classList.remove('hidden');
+            }
+        }
+
+        function loadAboutData() {
+            db.collection("settings").doc("about").get().then(doc => {
+                const display = document.getElementById('aboutContentDisplay');
+                if (doc.exists && doc.data().content) {
+                    const data = doc.data();
+                    display.innerHTML = `
+                        ${data.image ? `<img src="${data.image}" class="w-full h-64 object-cover rounded-2xl mb-4 border">` : ''}
+                        <div class="whitespace-pre-line text-slate-700">${data.content}</div>
+                    `;
+                } else {
+                    display.innerHTML = `<p class="text-slate-400">لم يتم إضافة محتوى "من نحن والسيرة الذاتية" من لوحة التحكم بعد.</p>`;
+                }
+            });
+        }
+
+        function listenToProducts() {
+            db.collection("products").onSnapshot(snapshot => {
+                allProducts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderProducts();
+            });
+        }
+
+        function renderProducts() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('productsGrid');
+
+            const filtered = allProducts.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchSearch = p.name ? p.name.toLowerCase().includes(search) : false;
+                return matchCat && matchSearch;
+            });
+
+            if(filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 font-bold text-sm bg-white rounded-2xl border p-8">لا توجد منتجات مضافة حالياً.</div>`;
+                document.getElementById('loadMoreContainer').classList.add('hidden');
+                return;
+            }
+
+            const visible = filtered.slice(0, itemsToShow);
+            grid.innerHTML = visible.map(p => {
+                const mainImg = p.image || (p.images && p.images.length > 0 ? p.images[0] : 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=600&q=80');
+                
+                return `
+                    <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="relative mb-3 cursor-pointer group" onclick="openDetailsModal('${p.id}')">
+                                <img src="${mainImg}" class="w-full h-44 object-cover rounded-xl group-hover:opacity-95 transition">
+                                <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition rounded-xl flex items-center justify-center">
+                                    <span class="bg-black/60 text-white text-[11px] px-2.5 py-1 rounded-lg font-bold"><i class="fas fa-search-plus"></i> اضغط للعرض</span>
+                                </div>
+                                ${p.badge ? `<span class="absolute top-2 right-2 bg-amber-500 text-slate-950 font-black text-[10px] px-2.5 py-1 rounded-md">${p.badge}</span>` : ''}
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1 line-clamp-2">${p.name}</h3>
+                            <p class="text-[11px] text-slate-500 mb-3 line-clamp-2">${p.details || ''}</p>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="text-lg font-extrabold text-brand-blue">$${p.discountPrice}</span>
+                                ${p.originalPrice > p.discountPrice ? `<span class="text-xs text-slate-400 line-through">$${p.originalPrice}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openDetailsModal('${p.id}')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-1">
+                                <i class="fas fa-info-circle text-amber-500"></i> عرض التفاصيل
+                            </button>
+                            <button onclick="openBranchModal('${p.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm branch-glow" title="تواصل واتساب">
+                                <i class="fab fa-whatsapp text-base"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const loadMoreBtn = document.getElementById('loadMoreContainer');
+            if (filtered.length > itemsToShow) loadMoreBtn.classList.remove('hidden');
+            else loadMoreBtn.classList.add('hidden');
+        }
+
+        function openDetailsModal(productId) {
+            const p = allProducts.find(item => item.id === productId);
+            if (!p) return;
+
+            const imagesList = p.images && p.images.length > 0 ? p.images : [p.image || 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=600&q=80'];
+
+            const content = document.getElementById('modalDetailsContent');
+            content.innerHTML = `
+                <div class="relative">
+                    <img id="mainModalImage" src="${imagesList[0]}" class="w-full h-64 sm:h-72 object-cover rounded-2xl border shadow-md transition-all duration-300">
+                </div>
+                
+                ${imagesList.length > 1 ? `
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500 mb-1.5">صور المنتج (${imagesList.length}): اضغط على الصورة للعرض</p>
+                        <div class="flex gap-2 overflow-x-auto py-1">
+                            ${imagesList.map((img) => `
+                                <img src="${img}" onclick="document.getElementById('mainModalImage').src='${img}'" class="w-16 h-16 object-cover rounded-xl border-2 cursor-pointer hover:border-brand-blue hover:scale-105 transition flex-shrink-0 shadow-sm">
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <h3 class="text-lg font-bold text-slate-900 mt-2">${p.name}</h3>
+                <div class="flex items-center gap-2">
+                    <span class="text-xl font-black text-brand-blue">$${p.discountPrice}</span>
+                    ${p.originalPrice > p.discountPrice ? `<span class="text-sm text-slate-400 line-through">$${p.originalPrice}</span>` : ''}
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border text-xs text-slate-700 whitespace-pre-line leading-relaxed">
+                    <strong class="block mb-1 text-slate-900">المواصفات والتفاصيل الكاملة:</strong>
+                    ${p.details || 'لا توجد تفاصيل إضافية مسجلة.'}
+                </div>
+                <button onclick="closeDetailsModal(); openBranchModal('${p.id}')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fab fa-whatsapp text-sm"></i> الاستفسار عن هذا المنتج عبر الفروع
+                </button>
+            `;
+            const modal = document.getElementById('detailsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('detailsModal').classList.remove('flex');
+            document.getElementById('detailsModal').classList.add('hidden');
+        }
+
+        function openBranchModal(productId) {
+            selectedProductForInquiry = allProducts.find(p => p.id === productId);
+            if(selectedProductForInquiry) {
+                document.getElementById('modalProductName').innerText = selectedProductForInquiry.name;
+                const modal = document.getElementById('branchModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeBranchModal() {
+            const modal = document.getElementById('branchModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            selectedProductForInquiry = null;
+        }
+
+        function sendProductToBranch(branchPhone) {
+            if(!selectedProductForInquiry) return;
+            const msg = encodeURIComponent(`مرحباً مجموعة  سنجو، أرغب بالاستفسار عن المنتج:\n- الاسم: ${selectedProductForInquiry.name}\n- السعر: $${selectedProductForInquiry.discountPrice}`);
+            window.open(`https://wa.me/${branchPhone}?text=${msg}`, '_blank');
+            closeBranchModal();
+        }
+
+        function loadMoreProducts() { itemsToShow += 4; renderProducts(); }
+        
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            itemsToShow = 4;
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.remove('bg-brand-blue', 'text-white');
+                b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+            });
+            if(btn) {
+                btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+                btn.classList.add('bg-brand-blue', 'text-white');
+            }
+            renderProducts();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            listenToProducts();
+        });
+    </script>
+</body>
+</html>
