@@ -39,7 +39,7 @@ auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
 const mod=(id,ok)=>(ok?db.doc('reviews/'+id).update({approved:true}):confirm('حذف التقييم؟')?db.doc('reviews/'+id).delete():Promise.resolve()).catch(fail);
 auth.onAuthStateChanged(async u=>{stop&&stop();rstop&&rstop();let ok=false;if(u)try{ok=(await db.doc('admins/'+u.uid).get()).exists}catch{}
  $('login').hidden=ok;$('panel').hidden=$('tools').hidden=!ok;
- $('err').textContent=u&&!ok?'هذا الحساب غير مضاف كمشرف. المعرّف (UID): '+u.uid:'';if(!ok)return;
+ $('err').textContent=u&&!ok?'تعذر الدخول إلى لوحة التحكم.':'';if(!ok)return;
  rstop=db.collection('reviews').onSnapshot(q=>{$('rv').innerHTML=q.docs.map(d=>{const r=d.data();return`<div class="row"><div><b>${esc(r.name)}</b> ${esc(r.stars)}★ ${r.approved?'(منشور)':'(بانتظار الموافقة)'}<br>${esc(r.text)}</div>${r.approved?'':`<button onclick="mod('${esc(d.id)}',true)">نشر</button>`}<button class="red" onclick="mod('${esc(d.id)}')">حذف</button></div>`}).join('')||'لا توجد تقييمات بعد.'},fail);
  stop=col.onSnapshot(s=>{all=s.docs.map(norm);list();fillTypes()},fail);
  db.doc('settings/payment').get().then(d=>{qr=d.data()?.qr||'';$('pn').value=d.data()?.note||'';showQr()}).catch(fail);
