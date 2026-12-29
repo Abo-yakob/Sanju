@@ -8,7 +8,7 @@ const OLD={inverter:'أنفرتر',panel:'ألواح طاقة شمسية',batter
 const norm=d=>{const p={id:d.id,...d.data()};if(!p.section){p.section='electric';p.category=OLD[p.category]||p.category}p.imgs=p.images?.length?p.images:(p.image?[p.image]:['sanju-logo.png']);return p};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const DEF={address:'القامشلي - الشارع الرئيسي، شرق دوار سوني 100 متر، مقابل حلويات أحمد',email:'alrasheedtic@gmail.com',main:'963991048948',note:'مجموعة سنجو التجارية: الوكيل الحصري لمنظمات ستار شام في محافظة الحسكة',branches:'القامشلي | 963991048948',facebook:'https://www.facebook.com/share/1Fo1pgXZSx/',instagram:'https://www.instagram.com/perengsinco',telegram:'',youtube:'',tiktok:'',twitter:'',snapchat:'',linkedin:'',custom:''};
+const DEF={address:'القامشلي - الشارع الرئيسي، شرق دوار سوني 100 متر، مقابل حلويات أحمد',email:غير متاح مؤقتاً',main:'963991048948',note:'مجموعة سنجو التجارية: الوكيل الحصري لمنظمات ستار شام في محافظة الحسكة',branches:'القامشلي | 963991048948',facebook:'https://www.facebook.com/share/1Fo1pgXZSx/',instagram:'https://www.instagram.com/perengsinco',telegram:'',youtube:'',tiktok:'',twitter:'',snapchat:'',linkedin:'',custom:''};
 const SOCIAL={facebook:['فيسبوك','facebook-f'],instagram:['انستغرام','instagram'],telegram:['تلغرام','telegram'],youtube:['يوتيوب','youtube'],tiktok:['تيك توك','tiktok'],twitter:['منصة X','x-twitter'],snapchat:['سناب شات','snapchat'],linkedin:['لينكد إن','linkedin-in']};
 if(top!==self)document.documentElement.hidden=true;
 const ABOUT=`⚡ ستار شام.. تنظيم طاقة بلا حدود لأمان أجهزتك الكهربائية! ⚡
