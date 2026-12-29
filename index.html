@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src https: blob:; connect-src 'self' https://*.googleapis.com; frame-src https://www.youtube.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="sanju-logo.png"><link rel="apple-touch-icon" href="sanju-logo.png"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<title>مجموعة سنجو | مخزن سنجو للأدوات المنزلية والكهربائية</title></head><body>
+<header class="bar"><button onclick="$('menu').showModal()" aria-label="القائمة"><i class="fas fa-bars"></i></button><div class="brand"><img src="sanju-logo.png" alt="شعار سنجو">مجموعة سنجو</div><span></span></header>
+<div class="note" id="note">مستعدون لتنفيذ كافة المشاريع الصناعية والتجارية والمنزلية</div>
+<dialog id="menu"><form method="dialog" class="chips"><button onclick="show('shop')">جميع المنتجات</button><button onclick="show('about')">من نحن والسيرة الذاتية</button><button onclick="show('contact')">وسائل التواصل</button></form></dialog>
+<main id="shop">
+<section class="hero"><div><h1>مجموعة سنجو<br>مخزن سنجو للأدوات المنزلية والكهربائية ومستلزمات المنازل</h1><p>أفضل الماركات العالمية، أسعار مميزة، وكفالات حقيقية على كافة المنتجات.</p><p><a class="btn gold" href="#list">تصفح المنتجات</a></p></div><img src="sanju-logo.png" alt=""></section>
+<div class="wrap" id="list"><input id="q" placeholder="ابحث: غسالة، براد، مكيف، بطارية..." oninput="render()"><div class="chips" id="secs"></div><div class="chips" id="types"></div><div class="grid" id="grid">جاري تحميل المنتجات...</div><p style="text-align:center;margin-top:20px"><button id="more" hidden onclick="limit+=8;render()">عرض المزيد</button></p></div><section class="wrap"><div class="card"><h2>تقييم الزبائن</h2><p id="avg"></p><div id="revs"></div><form onsubmit="rate(event)"><input id="rn" placeholder="اسمك" maxlength="40" required><select id="rs" aria-label="التقييم"><option value="5">★★★★★ ممتاز</option><option value="4">★★★★ جيد جداً</option><option value="3">★★★ جيد</option><option value="2">★★ مقبول</option><option value="1">★ ضعيف</option></select><textarea id="rt" maxlength="300" placeholder="رأيك (اختياري)"></textarea><button class="gold">إرسال التقييم</button></form></div></section></main>
+<main id="about" class="wrap" hidden><div class="card"><h2>من نحن والسيرة الذاتية للعمل</h2><div id="aboutBox">جاري التحميل...</div></div></main>
+<main id="contact" class="wrap" hidden><div class="card"><h2>وسائل التواصل</h2><div id="info"></div><div class="chips" id="br"></div><div class="socials" id="soc"></div></div></main>
+<div class="dock"><a id="mainWa" class="wabar" target="_blank" href="https://wa.me/963991048948" aria-label="واتساب"><i class="fab fa-whatsapp"></i><span>للتواصل</span></a></div>
+<dialog id="box" onclose="$('boxBody').innerHTML=''"><div id="boxBody"></div><form method="dialog"><button>إغلاق</button></form></dialog>
+<footer><div class="socials" id="fsoc"></div>© 2026 مجموعة سنجو، جميع الحقوق محفوظة<br><span id="fbr"></span></footer>
+<script src="shared.js"></script><script>
+let BR=branches(DEF.branches);
+let all=[],sec='',type='',limit=8;
+const links=msg=>BR.map(([n,t])=>`<a class="btn wa" href="https://wa.me/${t}${msg?'?text='+encodeURIComponent(msg):''}">فرع ${esc(n)}</a>`).join('');
+function contact(c){BR=branches(c.branches);$('br').innerHTML=links();$('note').textContent=c.note;$('mainWa').href='https://wa.me/'+c.main.replace(/\D/g,'');
+ $('info').innerHTML=`<p>العنوان: ${esc(c.address)}</p><p>هاتف: <a href="tel:+${esc(c.main)}" dir="ltr">+${esc(c.main)}</a></p><p>البريد: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>`;
+ const soc=Object.entries(SOCIAL).filter(([k])=>safe(c[k])).map(([k,[n,ic]])=>`<a class="${k}" target="_blank" rel="noopener" href="${esc(c[k])}" aria-label="${n}" title="${n}"><i class="fab fa-${ic}"></i></a>`).join('')+(c.custom||'').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>safe(a[1])).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(n)}" aria-label="${esc(n)}"><i class="fas fa-link"></i></a>`).join('');$('soc').innerHTML=$('fsoc').innerHTML=soc;
+ $('fbr').innerHTML=BR.map(([n,t])=>`<a href="https://wa.me/${t}">${esc(n)}</a>`).join(' | ')}
+contact(DEF);db.doc('settings/contactInfo').onSnapshot(d=>contact({...DEF,...d.data()}));
+const chip=(label,on,fn)=>{const b=document.createElement('button');b.textContent=label;if(on)b.className='on';b.onclick=fn;return b};
+function render(){
+ $('secs').replaceChildren(chip('الكل',!sec,()=>pick('','')),...Object.entries(SECTIONS).map(([k,s])=>chip(s.name,sec===k,()=>pick(k,''))));
+ const types=sec?[...new Set([...SECTIONS[sec].types,...all.filter(p=>p.section===sec).map(p=>p.category)])]:[];
+ $('types').replaceChildren(...types.map(t=>chip(t,type===t,()=>pick(sec,type===t?'':t))));
+ const q=$('q').value.trim().toLowerCase();
+ const list=all.filter(p=>(!sec||p.section===sec)&&(!type||p.category===type)&&`${p.name} ${p.category}`.toLowerCase().includes(q));
+ $('grid').innerHTML=list.slice(0,limit).map(p=>`<div class="card"><img src="${esc(p.imgs[0])}" alt="" onclick="openP('${p.id}')"><small>${esc(p.category)} ${p.badge?'<b class="btn gold">'+esc(p.badge)+'</b>':''}</small><h3>${esc(p.name)}</h3>${price(p)}<div class="chips"><button onclick="openP('${p.id}')">التفاصيل والطلب</button></div></div>`).join('')||'<p>لا توجد منتجات في هذا القسم حالياً.</p>';
+ $('more').hidden=list.length<=limit;
+}
+const price=p=>`<div><span class="price">$${esc(p.discountPrice)}</span>${p.originalPrice>p.discountPrice?'<s>$'+esc(p.originalPrice)+'</s>':''}</div>`;
+function pick(s,t){sec=s;type=t;limit=8;render()}
+function openP(id){const p=all.find(x=>x.id===id);
+ $('boxBody').innerHTML=`<img id="big" src="${esc(p.imgs[0])}"><div class="thumbs">${p.imgs.map(i=>`<img src="${esc(i)}" onclick="$('big').src=this.src">`).join('')}</div>${(p.videos||[]).map(video).join('')}<h3>${esc(p.name)}</h3>${price(p)}<p style="white-space:pre-line">${esc(p.details)}</p><div class="chips"><a class="btn wa" target="_blank" onclick="order()" href="https://wa.me/${BR[0]?.[1]||DEF.main}?text=${encodeURIComponent(`مرحباً مجموعة سنجو، أريد شراء: ${p.name} - السعر $${p.discountPrice}`)}">اطلب عبر واتساب وادفع</a></div><div id="pay" hidden></div>`;$('box').showModal()}
+function show(id){['shop','about','contact'].forEach(x=>$(x).hidden=x!==id);
+ if(id==='about')db.doc('settings/aboutInfo').get().then(d=>about(d.data()||{})).catch(()=>about({}))}
+function about(a){const L=(a.content||ABOUT).split('\n').filter(Boolean);
+ $('aboutBox').innerHTML=(a.image?`<img src="${esc(a.image)}" style="max-width:100%">`:'')+L.map((l,i)=>{if(!i)return`<h3 class="lead">${esc(l)}</h3>`;if(l.startsWith('#'))return`<p class="tags">${esc(l)}</p>`;if(l.startsWith('*')){const[t,...r]=l.slice(1).split(':');return`<div class="feat"><b>${esc(t.trim())}</b><br>${esc(r.join(':').trim())}</div>`}return`<p>${esc(l)}</p>`}).join('')}
+let pay={};db.doc('settings/payment').onSnapshot(d=>pay=d.data()||{},()=>{});
+function order(){$('pay').hidden=false;$('pay').innerHTML=`<h3>الدفع لتثبيت الطلب</h3>${pay.qr?`<img src="${esc(pay.qr)}" alt="رمز الدفع QR"><p style="white-space:pre-line">${esc(pay.note)}</p><p>بعد الدفع أرسل صورة الإيصال عبر واتساب. يثبت الطلب بعد تأكيدنا استلام المبلغ.</p>`:'<p>الدفع الإلكتروني غير متاح حالياً، تواصل معنا عبر واتساب.</p>'}`;$('pay').scrollIntoView({behavior:'smooth'})}
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+db.collection('reviews').where('approved','==',true).onSnapshot(q=>{const r=q.docs.map(d=>d.data()).filter(x=>x.stars>=1&&x.stars<=5).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ $('avg').textContent=r.length?`المعدل ${(r.reduce((t,x)=>t+x.stars,0)/r.length).toFixed(1)} من 5 (${r.length} تقييم)`:'كن أول من يقيّمنا';
+ $('revs').innerHTML=r.slice(0,6).map(x=>`<div class="feat"><b>${esc(x.name)}</b> <span class="stars">${stars(x.stars)}</span><br>${esc(x.text)}</div>`).join('')},()=>{});
+function rate(e){e.preventDefault();let last=0;try{last=+localStorage.getItem('rated')}catch{}if(Date.now()-last<864e5)return alert('أرسلت تقييماً اليوم، شكراً لك');
+ db.collection('reviews').add({name:$('rn').value.trim(),stars:+$('rs').value,text:$('rt').value.trim(),approved:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{try{localStorage.setItem('rated',Date.now())}catch{}e.target.reset();alert('شكراً! يظهر تقييمك بعد المراجعة')}).catch(()=>alert('تعذر الإرسال، حاول لاحقاً'))}
+render();
+db.collection('products').onSnapshot(s=>{all=s.docs.map(norm).filter(p=>p.published!==false);render()},()=>$('grid').textContent='تعذر تحميل المنتجات، تحقق من الاتصال.');
+</script></body></html>
