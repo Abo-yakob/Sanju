@@ -1,4 +1,4 @@
-firebase.initializeApp({apiKey:"AIzaSyBslRluFphGEHmrLkSrzIgFfR57Xwmc2LE",authDomain:"wallet-dcd19.firebaseapp.com",projectId:"wallet-dcd19",storageBucket:"wallet-dcd19.firebasestorage.app",messagingSenderId:"823442052558",appId:"1:823442052558:web:1fcc4e3fa08efee31c879f"});
+firebase.initializeApp({apiKey:"AIzaSyBGwyLHzVv6bZ334ryOlE_qppxJP-jR0NY",authDomain:"syngo-cd1c8.firebaseapp.com",projectId:"syngo-cd1c8",storageBucket:"syngo-cd1c8.firebasestorage.app",messagingSenderId:"191787677765",appId:"1:191787677765:web:2d4ac395214966086ccb2c"});
 const db=firebase.firestore();
 const SECTIONS={home:{name:'الأدوات المنزلية',types:['غسالة','براد','مكيف']},
 electric:{name:'الأدوات الكهربائية',types:['ألواح طاقة شمسية','أنفرتر','بطارية أنبوبية','بطارية ليثيوم','كبال']},
