@@ -16,3 +16,4 @@ dialog{margin:auto;border:0;border-radius:16px;padding:20px;width:min(480px,92vw
 footer{background:var(--ink);color:#ddd;text-align:center;padding:28px 4%}footer a{color:var(--light)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}.row{display:flex;gap:10px;align-items:center;margin-bottom:10px}.row img{width:56px;height:56px;object-fit:cover;border-radius:8px}.row div{flex:1}
 [hidden]{display:none!important}
+.lead{color:#8a6212;margin:8px 0}.feat{border-inline-start:4px solid var(--gold);background:var(--bg);border-radius:8px;padding:10px 14px;margin:8px 0}.tags{color:#8a6212;font-size:.85rem}#pay img{max-width:240px;display:block;margin:auto}
