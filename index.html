@@ -16,7 +16,7 @@ let BR=branches(DEF.branches);
 let all=[],sec='',type='',limit=8;
 const links=msg=>BR.map(([n,t])=>`<a class="btn wa" href="https://wa.me/${t}${msg?'?text='+encodeURIComponent(msg):''}">فرع ${esc(n)}</a>`).join('');
 function contact(c){BR=branches(c.branches);$('br').innerHTML=links();$('note').textContent=c.note;$('mainWa').href='https://wa.me/'+c.main.replace(/\D/g,'');
- $('info').innerHTML=`<p>العنوان: ${esc(c.address)}</p><p>هاتف: <a href="tel:+${esc(c.main)}" dir="ltr">+${esc(c.main)}</a></p><p>البريد: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>`;
+ $('info').innerHTML=`<p>العنوان: ${esc(c.address)}</p><p>هاتف: <a href="tel:+${esc(c.main)}" dir="ltr">+${esc(c.main)}</a></p>`;
  const soc=Object.entries(SOCIAL).filter(([k])=>safe(c[k])).map(([k,[n,ic]])=>`<a class="${k}" target="_blank" rel="noopener" href="${esc(c[k])}" aria-label="${n}" title="${n}"><i class="fab fa-${ic}"></i></a>`).join('')+(c.custom||'').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>safe(a[1])).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(n)}" aria-label="${esc(n)}"><i class="fas fa-link"></i></a>`).join('');$('soc').innerHTML=$('fsoc').innerHTML=soc;
  $('fbr').innerHTML=BR.map(([n,t])=>`<a href="https://wa.me/${t}">${esc(n)}</a>`).join(' | ')}
 contact(DEF);db.doc('settings/contactInfo').onSnapshot(d=>contact({...DEF,...d.data()}));
