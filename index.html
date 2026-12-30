@@ -53,7 +53,13 @@
 <footer><div class="socials" id="fsoc"><a class="facebook" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Fo1pgXZSx/" aria-label="فيسبوك" title="فيسبوك"><i class="fab fa-facebook-f"></i></a><a class="instagram" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/perengsinco" aria-label="انستغرام" title="انستغرام"><i class="fab fa-instagram"></i></a></div>© 2026 مجموعة سنجو، جميع الحقوق محفوظة<br /><span id="fbr"><a href="https://wa.me/963991048948" target="_blank" rel="noopener noreferrer">القامشلي</a></span></footer>
 <script src="shared.js"></script>
 <script>
-const safeUrl=(u,fb='')=>{if(!u)return fb;const s=String(u).trim();if(safe(s))return s;return/^(?!javascript:|data:|vbscript:)[a-zA-Z0-9._/-]+\.(?:png|jpe?g|webp|gif)(\?.*)?$/i.test(s)?s:fb};
+const safeUrl=(u,fb='')=>{
+  if(!u)return fb;
+  const s=String(u).trim();
+  if(/^https:\/\//i.test(s))return s;
+  if(/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(s))return s.replace(/\s+/g,'');
+  return /^(?!javascript:|vbscript:|data:)[a-zA-Z0-9._/-]+(\?.*)?$/i.test(s)?s:fb;
+};
 let BR=branches(DEF.branches);
 let all=[],sec='',type='',limit=8;
 const links=msg=>BR.map(([n,t])=>`<a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${t}${msg?'?text='+encodeURIComponent(msg):''}">فرع ${esc(n)}</a>`).join('');
@@ -88,7 +94,8 @@ function pick(s,t){sec=s;type=t;limit=8;render()}
 function openP(id){
   const p=all.find(x=>x.id===id);
   if(!p)return;
-  const imgs=(p.imgs||[]).map(u=>safeUrl(u,'sanju-logo.png'));
+  const rawImgs=Array.isArray(p.imgs)&&p.imgs.length?p.imgs:(Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:['sanju-logo.png']));
+  const imgs=rawImgs.map(u=>safeUrl(u,'sanju-logo.png'));
   const wa=`https://wa.me/${BR[0]?.[1]||DEF.main}?text=${encodeURIComponent(`مرحباً مجموعة سنجو، أريد شراء: ${p.name} - السعر $${p.discountPrice}`)}`;
   $('boxBody').innerHTML=`<img id="big" src="${esc(imgs[0])}" alt="${esc(p.name)}"><div class="thumbs">${imgs.map(i=>`<img src="${esc(i)}" alt="" data-thumb="${esc(i)}">`).join('')}</div>${(p.videos||[]).map(video).join('')}<h3>${esc(p.name)}</h3>${price(p)}<p style="white-space:pre-line">${esc(p.details)}</p><div class="chips"><a class="btn wa" target="_blank" rel="noopener noreferrer" href="${esc(wa)}">اطلب عبر واتساب</a><button type="button" class="gold" data-pay="${esc(p.id)}">الدفع</button></div><div id="pay" hidden></div>`;
   $('box').showModal();
@@ -108,14 +115,15 @@ function order(id){
   const p=all.find(x=>x.id===id);
   if(!p)return;
   $('pay').hidden=false;
-  const w=pay.wallet||'';
-  const qr=safeUrl(pay.qr,'');
-  const note=esc(pay.note||'');
+  const w=pay.wallet||pay.shamCash||pay.account||'';
+  const qrRaw=pay.qr||pay.qrUrl||pay.qrImage||'';
+  const qr=safeUrl(qrRaw,'');
+  const note=esc(pay.note||pay.notes||pay.description||'');
   const wa=`https://wa.me/${BR[0]?.[1]||DEF.main}?text=${encodeURIComponent(`دفعت ثمن: ${p.name} - $${p.discountPrice}، وسأرفق صورة الإيصال`)}`;
   $('pay').innerHTML=(qr||w)?`<h3>الدفع لتثبيت الطلب</h3>${qr?`<img src="${esc(qr)}" alt="رمز الدفع QR"><div class="chips"><a class="btn gold" href="${esc(qr)}" download="sanju-pay-qr.jpg">تحميل صورة حساب الدفع</a></div>`:''}${w?`<p>محفظة شام كاش:<br><b dir="ltr" style="word-break:break-all;user-select:all">${esc(w)}</b></p><button type="button" class="gold" id="copyWalletBtn">نسخ رقم المحفظة</button>`:''}${note?`<p style="white-space:pre-line">${note}</p>`:''}<p>بعد الدفع أرسل صورة الإيصال. يثبت الطلب بعد تأكيدنا استلام المبلغ.</p><div class="chips"><a class="btn wa" target="_blank" rel="noopener noreferrer" href="${esc(wa)}">تم الدفع، إرسال الإيصال</a></div>`:'<h3>الدفع لتثبيت الطلب</h3><p>الدفع الإلكتروني غير متاح حالياً، تواصل معنا عبر واتساب.</p>';
   $('pay').scrollIntoView({behavior:'smooth'});
 }
-function copyW(b){if(!pay.wallet)return;navigator.clipboard.writeText(pay.wallet).then(()=>b.textContent='تم النسخ ✓').catch(()=>b.textContent='تعذر النسخ، انسخه يدوياً')}
+function copyW(b){const w=pay.wallet||pay.shamCash||pay.account||'';if(!w)return;navigator.clipboard.writeText(w).then(()=>b.textContent='تم النسخ ✓').catch(()=>b.textContent='تعذر النسخ، انسخه يدوياً')}
 const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 db.collection('reviews').where('approved','==',true).onSnapshot(q=>{
   const r=q.docs.map(d=>d.data()).filter(x=>x.stars>=1&&x.stars<=5).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
